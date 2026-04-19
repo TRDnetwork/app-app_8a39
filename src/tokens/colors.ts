@@ -1,0 +1,23 @@
+export const colors = {
+  bg: '#faf8f5',
+  surface: '#ffffff',
+  text: '#1a2e1a',
+  textDim: '#6b5e53',
+  accent: '#e66000',
+  accentAlt: '#ff8c42',
+  success: '#10b981',
+  warning: '#f59e0b',
+  error: '#ef4444',
+  neutral: {
+    50: '#fafaf9',
+    100: '#f5f5f4',
+    200: '#e7e5e4',
+    300: '#d6d3d1',
+    400: '#a8a29e',
+    500: '#78716c',
+    600: '#57534e',
+    700: '#44403c',
+    800: '#292524',
+    900: '#1c1917',
+  },
+};
