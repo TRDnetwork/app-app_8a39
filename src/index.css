@@ -1,0 +1,60 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-bg: #faf8f5;
+    --color-surface: #ffffff;
+    --color-text: #1a2e1a;
+    --color-text-dim: #6b5e53;
+    --color-accent: #e66000;
+    --color-accent-alt: #ff8c42;
+  }
+
+  body {
+    @apply bg-[#faf8f5] text-[#1a2e1a] font-body leading-normal;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight text-[#1a2e1a];
+  }
+
+  h1 { @apply text-4xl md:text-5xl lg:text-6xl font-bold; }
+  h2 { @apply text-2xl md:text-3xl font-semibold; }
+  h3 { @apply text-xl font-semibold; }
+  h4 { @apply text-lg font-medium; }
+}
+
+@layer components {
+  .container {
+    @apply max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-12;
+  }
+
+  .text-content {
+    @apply max-w-3xl text-[#6b5e53] leading-relaxed;
+  }
+
+  .animate-fade-in-up {
+    animation: fadeInUp 0.3s ease-out;
+  }
+
+  @keyframes fadeInUp {
+    from {
+      opacity: 0;
+      transform: translateY(10px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  .hover-lift {
+    @apply transition-all duration-300 hover:translate-y-[-4px] hover:shadow-md;
+  }
+
+  .focus-glow {
+    @apply focus:outline-none focus:ring-2 focus:ring-[#e66000] focus:ring-offset-2;
+  }
+}
