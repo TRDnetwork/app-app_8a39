@@ -1,2 +1,2 @@
-// This file is intentionally not used. React handles all logic.
-// All functionality is implemented in React components.
+// This project uses React + Vite — all logic is in React components
+// No standalone app.js needed

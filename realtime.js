@@ -1,1 +1,1 @@
-// No realtime functionality needed for static site.
+// Static site with no realtime requirements

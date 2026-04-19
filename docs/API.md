@@ -1,53 +1,71 @@
 # API Documentation
 
-This project includes a lightweight Express.js server to handle contact form submissions securely.
+This is a static site with no persistent backend. The following endpoints are available only when running the Node.js server for local development or enhanced deployments.
 
 ## Base URL
-
 ```
-https://app-8a39.vercel.app
+https://app_8a39.vercel.app/api
 ```
-
-> During development: `http://localhost:3000`
 
 ## Health Check
+Monitor server status and availability.
 
 ### GET `/api/health`
+**Description**: Returns health status of the API service  
+**Authentication**: None required  
+**Rate Limit**: 100 requests per hour per IP
 
-Check if the server is running.
-
-#### Response (200 OK)
-
+#### Response
 ```json
 {
   "status": "ok",
-  "timestamp": "2025-04-05T12:00:00.000Z"
+  "timestamp": "2023-12-07T12:34:56.789Z"
 }
 ```
 
-## Contact Form
-
-### POST `/api/contact`
-
-Submit a message from the portfolio contact form.
-
-#### Request Headers
-
+#### Example Request
+```bash
+curl https://app_8a39.vercel.app/api/health
 ```
-Content-Type: application/json
-```
-
-#### Request Body
-
-| Field      | Type   | Required | Description |
-|-----------|--------|----------|-------------|
-| `name`     | string | Yes      | Sender's full name |
-| `email`    | string | Yes      | Valid email address |
-| `message`  | string | Yes      | Message content |
-| `honeypot` | string | No       | Must be empty (anti-spam) |
 
 #### Success Response (200 OK)
+```json
+{
+  "status": "ok",
+  "timestamp": "2023-12-07T12:34:56.789Z"
+}
+```
 
+## Contact Form Submission
+Process contact form submissions with validation and email delivery.
+
+### POST `/api/contact`
+**Description**: Submit contact form data with validation and spam protection  
+**Authentication**: None required  
+**Rate Limit**: 5 requests per 15 minutes per IP  
+**Content-Type**: `application/json`
+
+#### Request Body
+| Field | Type | Required | Description |
+|-------|------|----------|-------------|
+| `name` | string | Yes | Sender's full name |
+| `email` | string | Yes | Sender's email address |
+| `message` | string | Yes | Message content |
+| `honeypot` | string | No | Anti-spam field (must be empty) |
+
+#### Example Request
+```bash
+curl -X POST https://app_8a39.vercel.app/api/contact \
+  -H "Content-Type: application/json" \
+  -d '{
+    "name": "Jane Doe",
+    "email": "jane@example.com",
+    "message": "Hello! I'd like to discuss a project.",
+    "honeypot": ""
+  }'
+```
+
+#### Success Response (200 OK)
 ```json
 {
   "success": true
@@ -55,67 +73,59 @@ Content-Type: application/json
 ```
 
 #### Error Responses
-
-- **400 Bad Request** – Validation failed
-
+**400 Bad Request** - Validation errors:
 ```json
 {
   "errors": [
     {
-      "type": "field",
-      "value": "",
       "msg": "Name is required",
-      "path": "name",
+      "param": "name",
       "location": "body"
     }
   ]
 }
 ```
 
-- **429 Too Many Requests** – Rate limit exceeded
+**400 Bad Request** - Honeypot triggered:
+```json
+{
+  "errors": [
+    {
+      "msg": "Spam detected",
+      "param": "honeypot",
+      "location": "body"
+    }
+  ]
+}
+```
 
+**429 Too Many Requests** - Rate limit exceeded:
 ```json
 {
   "error": "Too many requests from this IP, please try again later."
 }
 ```
 
-- **500 Internal Server Error** – Email send failed
-
+**500 Internal Server Error** - Email delivery failure:
 ```json
 {
-  "error": "Failed to send email"
+  "error": "Internal server error"
 }
 ```
 
-#### Example cURL
+## Security Features
+- **Rate Limiting**: Prevents abuse with 5-request limit per 15 minutes
+- **Honeypot Field**: Hidden form field to detect automated spam bots
+- **Input Validation**: Server-side validation using express-validator
+- **Request Deduplication**: In-memory tracking of recent requests to block duplicates
+- **Sanitization**: Email normalization and input trimming
 
-```bash
-curl -X POST https://app-8a39.vercel.app/api/contact \
-  -H "Content-Type: application/json" \
-  -d '{
-    "name": "Alex Rivera",
-    "email": "alex@example.com",
-    "message": "I love your work! Can we talk?",
-    "honeypot": ""
-  }'
-```
-
-## Security
-
-- **Rate Limiting**: 5 requests per 15 minutes per IP
-- **Input Sanitization**: Email normalization, trimming
-- **Spam Protection**: Honeypot field validation
-- **Secure Email**: Sent via Resend with verified domain
-
-## Deployment
-
-The server runs as a **Vercel Serverless Function**. The `server.js` file is automatically detected and deployed under `/api/*` routes.
-
-Ensure these environment variables are set in Vercel:
-
-```env
-RESEND_API_KEY=your_resend_api_key
-```
-
-Logs are available in Vercel dashboard under "Functions" → `api-contact`.
+## Deployment Notes
+- The API server is optional for this static site
+- When deployed to Vercel, API routes are automatically configured
+- Environment variable required for email delivery:
+  ```env
+  RESEND_API_KEY=your_api_key_here
+  ```
+- Without the API key, form submissions will fail with 500 error
+- For purely static deployment, remove server dependencies and disable API routes

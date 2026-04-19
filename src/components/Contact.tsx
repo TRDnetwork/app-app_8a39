@@ -10,6 +10,7 @@ const Contact = () => {
   });
   const [errors, setErrors] = useState<Record<string, string>>({});
   const [isSubmitted, setIsSubmitted] = useState(false);
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
     const { name, value } = e.target;
@@ -26,13 +27,13 @@ const Contact = () => {
 
   const validate = () => {
     const newErrors: Record<string, string> = {};
-    if (!formState.name) newErrors.name = 'Name is required';
-    if (!formState.email) {
+    if (!formState.name.trim()) newErrors.name = 'Name is required';
+    if (!formState.email.trim()) {
       newErrors.email = 'Email is required';
     } else if (!/\S+@\S+\.\S+/.test(formState.email)) {
       newErrors.email = 'Email is invalid';
     }
-    if (!formState.message) newErrors.message = 'Message is required';
+    if (!formState.message.trim()) newErrors.message = 'Message is required';
     if (formState.honeypot) newErrors.honeypot = 'Spam detected';
     return newErrors;
   };
@@ -44,10 +45,14 @@ const Contact = () => {
       setErrors(newErrors);
       return;
     }
+    setIsSubmitting(true);
     // Simulate form submission
-    setIsSubmitted(true);
-    setFormState({ name: '', email: '', message: '', honeypot: '' });
-    setTimeout(() => setIsSubmitted(false), 3000);
+    setTimeout(() => {
+      setIsSubmitted(true);
+      setIsSubmitting(false);
+      setFormState({ name: '', email: '', message: '', honeypot: '' });
+      setTimeout(() => setIsSubmitted(false), 3000);
+    }, 800);
   };
 
   return (
@@ -81,6 +86,19 @@ const Contact = () => {
           All fields are required. Please fill out the form and press Send Message to submit.
         </p>
 
+        <div className="sr-only">
+          <label htmlFor="honeypot">Don't fill this out if you're human</label>
+          <input
+            id="honeypot"
+            type="text"
+            name="honeypot"
+            value={formState.honeypot}
+            onChange={handleChange}
+            tabIndex={-1}
+            autoComplete="off"
+          />
+        </div>
+
         <div className="mb-6">
           <label
             htmlFor="name"
@@ -97,7 +115,7 @@ const Contact = () => {
             required
             aria-invalid={!!errors.name}
             aria-describedby={errors.name ? "name-error" : undefined}
-            className="focus-glow w-full p-3 border border-gray-300 rounded-md bg-white text-text placeholder:text-text-dim"
+            className="focus-glow w-full min-h-11 p-3 border border-gray-300 rounded-md bg-white text-text placeholder:text-text-dim"
           />
           {errors.name && (
             <p
@@ -127,7 +145,7 @@ const Contact = () => {
             required
             aria-invalid={!!errors.email}
             aria-describedby={errors.email ? "email-error" : undefined}
-            className="focus-glow w-full p-3 border border-gray-300 rounded-md bg-white text-text placeholder:text-text-dim"
+            className="focus-glow w-full min-h-11 p-3 border border-gray-300 rounded-md bg-white text-text placeholder:text-text-dim"
           />
           {errors.email && (
             <p
@@ -157,7 +175,7 @@ const Contact = () => {
             rows={5}
             aria-invalid={!!errors.message}
             aria-describedby={errors.message ? "message-error" : undefined}
-            className="focus-glow w-full p-3 border border-gray-300 rounded-md bg-white text-text placeholder:text-text-dim"
+            className="focus-glow w-full p-3 border border-gray-300 rounded-md bg-white text-text placeholder:text-text-dim min-h-11"
           />
           {errors.message && (
             <p
@@ -171,25 +189,16 @@ const Contact = () => {
           )}
         </div>
 
-        {/* Honeypot field for spam protection */}
-        <input
-          type="text"
-          name="honeypot"
-          autoComplete="off"
-          className="absolute left-full w-px h-px overflow-hidden clip-rect"
-          aria-hidden="true"
-          value={formState.honeypot}
-          onChange={handleChange}
-        />
-
         <motion.button
           type="submit"
-          className="w-full bg-accent text-white py-3 rounded-md pulse-hover font-medium"
+          className="w-full bg-accent text-white py-3 rounded-md pulse-hover font-medium min-h-11 flex items-center justify-center"
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
           aria-label="Send your message"
+          disabled={isSubmitting}
+          aria-busy={isSubmitting}
         >
-          Send Message
+          {isSubmitting ? 'Sending...' : 'Send Message'}
         </motion.button>
       </form>
     </section>
@@ -197,5 +206,3 @@ const Contact = () => {
 };
 
 export default Contact;
-
----

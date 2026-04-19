@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://app_8a39.vercel.app/sitemap.xml
+Sitemap: https://app_8a39.trdnet.dev/sitemap.xml

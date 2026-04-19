@@ -1,1 +1,2 @@
--- This is a static site. No database schema required.
+-- No database required for static portfolio site.
+-- All content is hardcoded or client-side simulated.

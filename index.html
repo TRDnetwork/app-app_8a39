@@ -2,9 +2,9 @@
 <html lang="en">
   <head><script>window.__SUPABASE_URL__="https://wmxnwapnfurwoalvkkwh.supabase.co";window.__SUPABASE_ANON_KEY__="eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6IndteG53YXBuZnVyd29hbHZra3doIiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzU5MDgwODEsImV4cCI6MjA5MTQ4NDA4MX0.BNgF4LD35_Ooxtkv5Pok8ldrBeHPOCDauv-ZYG1v7_Q";</script>
     <meta charset="UTF-8" />
-    <link rel="icon" href="/favicon.ico" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Portfolio Pro</title>
+    <title>Dev Portfolio</title>
     <script src="https://cdn.tailwindcss.com"></script>
     <script>
       tailwind.config = {
@@ -14,7 +14,7 @@
               bg: '#faf8f5',
               surface: '#ffffff',
               text: '#1a2e1a',
-              'text-dim': '#6b5e53',
+              'text-dim': '#4a4a4a',
               accent: '#e66000',
               'accent-alt': '#ff8c42',
             },
@@ -22,9 +22,8 @@
               display: ['Fraunces', 'serif'],
               body: ['Satoshi', 'sans-serif'],
             },
-            container: {
-              center: true,
-              padding: '1rem',
+            letterSpacing: {
+              tight: '-0.05em',
             },
           },
         },
@@ -32,39 +31,39 @@
     </script>
     <style>
       body {
-        background-color: #faf8f5;
-        color: #1a2e1a;
-        font-family: Satoshi, sans-serif;
-        line-height: 1.6;
+        @apply bg-bg text-text font-body leading-relaxed;
       }
-      h1, h2, h3, h4, h5, h6 {
-        font-family: Fraunces, serif;
-        letter-spacing: -0.05em;
+      h1, h2, h3 {
+        @apply font-display leading-none tracking-tight;
       }
       .container {
-        max-width: 65ch;
+        @apply max-w-4xl mx-auto px-6 py-12;
       }
       .hover-lift {
-        transition: transform 0.3s ease, box-shadow 0.3s ease;
-      }
-      .hover-lift:hover {
-        transform: translateY(-4px);
-        box-shadow: 0 8px 20px rgba(230, 96, 0, 0.15);
+        @apply transition-transform duration-300 ease-out transform hover:-translate-y-2;
       }
       .focus-glow {
-        transition: box-shadow 0.3s ease;
+        @apply focus:ring-2 focus:ring-accent focus:ring-opacity-50;
       }
-      .focus-glow:focus {
-        outline: none;
-        box-shadow: 0 0 0 3px rgba(230, 96, 0, 0.3);
+      .slide-up {
+        opacity: 0;
+        transform: translateY(20px);
+        animation: slideUp 0.6s ease forwards;
       }
-      .pulse-hover:hover {
-        animation: pulse 0.6s ease;
+      @keyframes slideUp {
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
       }
-      @keyframes pulse {
-        0% { transform: scale(1); }
-        50% { transform: scale(1.05); }
-        100% { transform: scale(1); }
+      .toast {
+        animation: fadeIn 0.3s ease forwards, fadeOut 0.3s ease 2.7s forwards;
+      }
+      @keyframes fadeIn {
+        to { opacity: 1; }
+      }
+      @keyframes fadeOut {
+        to { opacity: 0; }
       }
     </style>
   </head>
